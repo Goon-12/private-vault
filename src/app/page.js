@@ -1,65 +1,226 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  LockClosedIcon,
+  CloudArrowUpIcon,
+  ShieldCheckIcon,
+  ServerStackIcon,
+  ChartBarIcon
+} from "@heroicons/react/24/outline";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200">
+
+      
+      <header className="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+        <h1 className="text-2xl font-bold text-gray-900">
+          PrivateVault
+        </h1>
+
+        <div className="space-x-4">
+          <Link
+            href="/login"
+            className="text-gray-700 hover:text-black font-medium"
+          >
+            Login
+          </Link>
+
+          <Link
+            href="/register"
+            className="bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition"
+          >
+            Get Started
+          </Link>
+        </div>
+      </header>
+
+      
+      <section className="max-w-7xl mx-auto px-6 py-28 grid md:grid-cols-2 gap-16 items-center">
+
+        
+        <div>
+
+          <h2 className="text-5xl font-extrabold text-gray-900 leading-tight">
+            Build Your Own
+            <span className="block text-black">
+              Secure Private Cloud
+            </span>
+          </h2>
+
+          <p className="mt-6 text-lg text-gray-700 max-w-xl">
+            PrivateVault lets you securely store, manage, and access your
+            files through a self-hosted private cloud system designed
+            with encryption, authentication, and strong access control.
           </p>
+
+          <div className="mt-10 flex gap-4">
+
+            <Link
+              href="/register"
+              className="bg-black text-white px-6 py-3 rounded-lg text-lg font-semibold hover:bg-gray-800 transition"
+            >
+              Create Account
+            </Link>
+
+            <Link
+              href="/login"
+              className="border border-gray-400 px-6 py-3 rounded-lg text-lg hover:border-black transition"
+            >
+              Login
+            </Link>
+
+          </div>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        
+        <div className="bg-white rounded-2xl shadow-xl p-10">
+
+          <h3 className="text-xl font-semibold mb-6">
+            Why PrivateVault?
+          </h3>
+
+          <div className="space-y-5">
+
+            <Feature
+              icon={LockClosedIcon}
+              title="Encrypted Storage"
+              text="Files are protected using strong encryption mechanisms."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <Feature
+              icon={ShieldCheckIcon}
+              title="Secure Authentication"
+              text="User identity is verified using JWT-based authentication."
+            />
+
+            <Feature
+              icon={CloudArrowUpIcon}
+              title="Easy File Upload"
+              text="Upload and manage files with a simple interface."
+            />
+
+            <Feature
+              icon={ServerStackIcon}
+              title="Self Hosted"
+              text="Run your own private cloud infrastructure."
+            />
+
+            <Feature
+              icon={ChartBarIcon}
+              title="Storage Analytics"
+              text="Track storage usage and file statistics."
+            />
+
+          </div>
+
         </div>
-      </main>
+
+      </section>
+
+      
+      <section className="bg-white py-24">
+
+        <div className="max-w-7xl mx-auto px-6">
+
+          <h2 className="text-3xl font-bold text-center text-gray-900">
+            Designed for Security and Control
+          </h2>
+
+          <p className="text-center text-gray-600 mt-4 max-w-2xl mx-auto">
+            PrivateVault demonstrates how modern cloud systems can
+            combine encryption, authentication, and storage analytics
+            into a secure personal cloud environment.
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-12 mt-16">
+
+            <FeatureBlock
+              icon={LockClosedIcon}
+              title="Strong Encryption"
+              text="Files are protected using modern encryption mechanisms ensuring data confidentiality."
+            />
+
+            <FeatureBlock
+              icon={ShieldCheckIcon}
+              title="Access Control"
+              text="Users can only access files that belong to them."
+            />
+
+            <FeatureBlock
+              icon={ChartBarIcon}
+              title="Usage Monitoring"
+              text="Track storage usage and file statistics through a dashboard."
+            />
+
+          </div>
+
+        </div>
+
+      </section>
+
+      
+      <section className="py-20 text-center">
+
+        <h2 className="text-3xl font-bold text-gray-900">
+          Start Using Your Private Cloud
+        </h2>
+
+        <p className="text-gray-600 mt-4">
+          Create an account and begin securely managing your files.
+        </p>
+
+        <Link
+          href="/register"
+          className="inline-block mt-6 bg-black text-white px-8 py-3 rounded-lg text-lg hover:bg-gray-800 transition"
+        >
+          Get Started
+        </Link>
+
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-8 text-gray-600 border-t">
+        © {new Date().getFullYear()} PrivateVault · Secure Private Cloud System
+      </footer>
+
+    </div>
+  );
+}
+
+
+
+function Feature({ icon: Icon, title, text }) {
+  return (
+    <div className="flex items-start gap-3">
+
+      <Icon className="w-6 h-6 text-black mt-1" />
+
+      <div>
+        <h4 className="font-semibold">{title}</h4>
+        <p className="text-gray-600 text-sm">{text}</p>
+      </div>
+
+    </div>
+  );
+}
+
+
+
+function FeatureBlock({ icon: Icon, title, text }) {
+  return (
+    <div className="text-center">
+
+      <Icon className="w-10 h-10 mx-auto text-black" />
+
+      <h3 className="text-xl font-semibold mt-4">
+        {title}
+      </h3>
+
+      <p className="text-gray-600 mt-2">
+        {text}
+      </p>
+
     </div>
   );
 }
